@@ -1,0 +1,40 @@
+<section class="contacto" aria-labelledby="titulo-contacto">
+    <header class="contacto__cabecera">
+        <p class="etiqueta">CONTACTO</p>
+
+        <h1 id="titulo-contacto">
+            Cada historia empieza
+            <em>con una conversación.</em>
+        </h1>
+
+        <p class="contacto__introduccion">
+            Cuéntame qué tienes en mente.
+        </p>
+    </header>
+
+    <div class="contacto__datos">
+        <a class="canal" [href]="'mailto:' + email">
+            <span class="canal__etiqueta">ESCRÍBEME</span>
+            <span class="canal__valor">{{ email }}</span>
+            <span class="canal__detalle">Hablemos de tu próximo proyecto</span>
+        </a>
+
+        <a class="canal" href="tel:+34604066149">
+            <span class="canal__etiqueta">LLÁMAME</span>
+            <span class="canal__valor">+34 604 06 61 49</span>
+            <span class="canal__detalle">Una conversación para empezar</span>
+        </a>
+
+        <a class="canal" href="https://www.instagram.com/gainzaphoto/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram de Eva Gainzarain, abre en otra pestaña">
+            <span class="canal__etiqueta">SÍGUEME</span>
+            <span class="canal__valor">{{ instagram }}</span>
+            <span class="canal__detalle">Mi fotografía en Instagram</span>
+        </a>
+    </div>
+
+    <footer class="contacto__pie">
+        <span class="contacto__firma">Eva Gainzarain</span>
+        <p>FOTOGRAFÍA · GALICIA</p>
+    </footer>
+</section>

@@ -1,0 +1,173 @@
+<section class="admin" aria-labelledby="titulo-admin">
+    <header class="admin__cabecera">
+        <div>
+            <p class="etiqueta">TU ESPACIO CREATIVO</p>
+            <h1 id="titulo-admin">Nuevo reportaje</h1>
+            <p class="admin__descripcion">
+                Prepara una nueva historia para tu portfolio.
+            </p>
+        </div>
+
+        <button class="boton-salir" type="button" [disabled]="cerrandoSesion || guardando || subiendo"
+            (click)="cerrarSesion()">
+            {{ cerrandoSesion ? 'Cerrando sesión…' : 'Cerrar sesión' }}
+        </button>
+    </header>
+
+    @if (errorSesion) {
+    <p class="error-sesion" role="alert">{{ errorSesion }}</p>
+    }
+
+    <div class="editor">
+        <div class="detalles">
+            <h2>Detalles del reportaje</h2>
+
+            <label for="titulo">Título</label>
+            <input id="titulo" type="text" [(ngModel)]="titulo"
+                [disabled]="guardando || cerrandoSesion || reportajeId !== null"
+                placeholder="Por ejemplo: Una tarde en la costa" maxlength="120" />
+
+            <label for="categoria">Categoría</label>
+            <select id="categoria" [(ngModel)]="categoria"
+                [disabled]="guardando || cerrandoSesion || reportajeId !== null">
+                <option value="" disabled>Selecciona una categoría</option>
+
+                @for (item of categorias; track item) {
+                <option [value]="item">{{ item }}</option>
+                }
+            </select>
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" [(ngModel)]="descripcion"
+                [disabled]="guardando || cerrandoSesion || reportajeId !== null" rows="5"
+                placeholder="Cuenta brevemente la historia de este reportaje" maxlength="2000"></textarea>
+
+            <div class="guardado" [attr.aria-busy]="guardando">
+                <button class="boton" type="button" [disabled]="
+            guardando ||
+            cerrandoSesion ||
+            subiendo ||
+            reportajeId !== null
+          " (click)="guardarBorrador()">
+                    {{
+                    guardando
+                    ? 'Guardando…'
+                    : reportajeId !== null
+                    ? 'Borrador guardado'
+                    : 'Guardar borrador'
+                    }}
+                </button>
+
+                @if (mensajeGuardado) {
+                <p class="guardado__exito" role="status">
+                    {{ mensajeGuardado }}
+                </p>
+                }
+
+                @if (errorGuardado) {
+                <p class="error-sesion" role="alert">
+                    {{ errorGuardado }}
+                </p>
+                }
+
+                <p class="nota">
+                    El borrador no aparece en el portfolio público.
+                    Guarda los detalles y después sube las fotografías.
+                </p>
+            </div>
+        </div>
+
+        <div class="fotografias">
+            <div class="fotografias__cabecera">
+                <h2>Fotografías</h2>
+                <span aria-live="polite">
+                    {{ fotos.length }} seleccionadas
+                </span>
+            </div>
+
+            <div class="subida">
+                <span class="subida__simbolo" aria-hidden="true">+</span>
+                <h3>Tu próxima historia empieza aquí</h3>
+                <p>Selecciona una o varias fotografías.</p>
+
+                <input #selectorFotos class="input-archivo" type="file" accept="image/jpeg,image/png,image/webp"
+                    multiple aria-label="Seleccionar fotografías" [disabled]="subiendo || cerrandoSesion"
+                    (change)="seleccionarFotos($event)" />
+
+                <button class="boton" type="button" [disabled]="subiendo || cerrandoSesion"
+                    (click)="selectorFotos.click()">
+                    Seleccionar fotografías
+                </button>
+
+                <p class="subida__formatos">
+                    JPG, PNG o WebP · Hasta 10 MB por foto
+                </p>
+            </div>
+
+            @if (errores.length) {
+            <ul class="errores" role="alert">
+                @for (error of errores; track $index) {
+                <li>{{ error }}</li>
+                }
+            </ul>
+            }
+
+            <div class="previews">
+                @for (foto of fotos; track foto.preview; let i = $index) {
+                <figure class="preview" [class.preview--guardada]="foto.guardada">
+                    <img [src]="foto.preview" [alt]="foto.archivo.name" />
+
+                    <figcaption>
+                        <span>{{ foto.archivo.name }}</span>
+
+                        @if (foto.guardada) {
+                        <p class="preview__estado">Guardada</p>
+                        } @else {
+                        <button type="button" [disabled]="subiendo || cerrandoSesion"
+                            [attr.aria-label]="'Eliminar ' + foto.archivo.name" (click)="eliminarFoto(i)">
+                            Eliminar
+                        </button>
+                        }
+                    </figcaption>
+                </figure>
+                }
+            </div>
+
+            <div class="acciones-subida" [attr.aria-busy]="subiendo">
+                <button class="boton" type="button" [disabled]="
+            reportajeId === null ||
+            pendientes === 0 ||
+            subiendo ||
+            guardando ||
+            cerrandoSesion
+          " (click)="subirFotografias()">
+                    {{
+                    subiendo
+                    ? 'Subiendo fotografías…'
+                    : 'Subir fotografías'
+                    }}
+                </button>
+
+                <p class="nota" aria-live="polite">
+                    @if (reportajeId === null) {
+                    Guarda primero el borrador para subir sus fotografías.
+                    } @else {
+                    {{ totalSubidas }} guardadas · {{ pendientes }} pendientes
+                    }
+                </p>
+
+                @if (mensajeSubida) {
+                <p class="guardado__exito" role="status">
+                    {{ mensajeSubida }}
+                </p>
+                }
+
+                @if (errorSubida) {
+                <p class="error-sesion" role="alert">
+                    {{ errorSubida }}
+                </p>
+                }
+            </div>
+        </div>
+    </div>
+</section>

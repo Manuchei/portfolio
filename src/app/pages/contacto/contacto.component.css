@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.contacto {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 5rem clamp(1.5rem, 6vw, 6rem) 3rem;
+}
+
+.etiqueta {
+  margin: 0;
+  color: #d6c493;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0.25em;
+}
+
+.contacto__cabecera {
+  max-width: 950px;
+}
+
+h1 {
+  margin: 2rem 0;
+  color: #f2efe8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+h1 em {
+  display: block;
+  margin-top: 0.15em;
+  color: #d6c493;
+  font-weight: 400;
+}
+
+.contacto__introduccion {
+  margin: 0;
+  color: #aaa;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.contacto__datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 4rem;
+}
+
+.canal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem 0;
+  border-top: 1px solid #444;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 180ms;
+}
+
+.canal__etiqueta {
+  color: #d6c493;
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+}
+
+.canal__valor {
+  margin-top: 1.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color 180ms;
+}
+
+.canal__detalle {
+  margin-top: 0.75rem;
+  color: #999;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.canal:hover {
+  border-top-color: #d6c493;
+}
+
+.canal:hover .canal__valor {
+  color: #d6c493;
+}
+
+.canal:focus-visible {
+  outline: 2px solid #d6c493;
+  outline-offset: 6px;
+}
+
+.contacto__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #303030;
+}
+
+.contacto__firma {
+  color: #d6c493;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  font-style: italic;
+}
+
+.contacto__pie p {
+  margin: 0;
+  color: #999;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 850px) {
+  .contacto__datos {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-top: 3rem;
+  }
+
+  .canal__valor {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacto {
+    padding-top: 3rem;
+  }
+
+  .contacto__pie {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canal,
+  .canal__valor {
+    transition: none;
+  }
+}

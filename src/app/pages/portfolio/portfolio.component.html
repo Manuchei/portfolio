@@ -1,0 +1,51 @@
+<section class="portfolio" aria-labelledby="titulo-portfolio">
+    <header>
+        <p class="etiqueta">EVA GAINZARAIN</p>
+        <h1 id="titulo-portfolio">Portfolio</h1>
+    </header>
+
+    <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        @for (categoria of categorias; track categoria) {
+        <button type="button" [class.activo]="categoriaSeleccionada === categoria"
+            [attr.aria-pressed]="categoriaSeleccionada === categoria" (click)="seleccionarCategoria(categoria)">
+            {{ categoria }}
+        </button>
+        }
+    </div>
+
+    <div class="galeria">
+        @for (foto of fotografiasFiltradas; track foto.id) {
+        <figure class="fotografia">
+            <button class="fotografia__abrir" type="button" [attr.aria-label]="'Ampliar ' + foto.titulo"
+                (click)="abrirFotografia(foto, visor)">
+                <img [src]="foto.imagen" [alt]="foto.titulo" loading="lazy" />
+            </button>
+
+            <figcaption>
+                <h2>{{ foto.titulo }}</h2>
+                <p>{{ foto.categoria }}</p>
+            </figcaption>
+        </figure>
+        } @empty {
+        <p class="sin-fotos">
+            Todavía no hay fotografías en esta categoría.
+        </p>
+        }
+    </div>
+</section>
+
+<dialog #visor class="visor" aria-label="Fotografía ampliada" (click)="cerrarDesdeFondo($event, visor)"
+    (close)="fotografiaSeleccionada = null">
+    @if (fotografiaSeleccionada; as foto) {
+    <div class="visor__contenido">
+        <button class="visor__cerrar" type="button" aria-label="Cerrar fotografía" autofocus
+            (click)="cerrarVisor(visor)">
+            <span aria-hidden="true">×</span>
+        </button>
+
+        <img class="visor__imagen" [src]="foto.imagen" [alt]="foto.titulo" />
+
+        <p class="visor__titulo">{{ foto.titulo }}</p>
+    </div>
+    }
+</dialog>

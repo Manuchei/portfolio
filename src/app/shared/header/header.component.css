@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem clamp(1.25rem, 5vw, 5rem);
+  background: #080808;
+  border-bottom: 1px solid #262626;
+}
+
+a {
+  text-decoration: none;
+}
+
+.brand {
+  color: #d6c493;
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+
+  span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+  }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  a {
+    padding: 0.5rem 0;
+    color: #c7c7c7;
+    font-size: 0.95rem;
+    border-bottom: 1px solid transparent;
+
+    &:hover,
+    &.active {
+      color: #d6c493;
+      border-bottom-color: #d6c493;
+    }
+  }
+}
+
+a:focus-visible {
+  outline: 2px solid #d6c493;
+  outline-offset: 6px;
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  nav {
+    gap: 1.25rem;
+  }
+}

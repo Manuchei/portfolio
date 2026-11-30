@@ -1,0 +1,232 @@
+:host {
+  display: block;
+}
+
+.sobre-mi {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 5rem clamp(1.5rem, 6vw, 6rem) 3rem;
+}
+
+.etiqueta {
+  margin: 0;
+  color: #d6c493;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0.25em;
+}
+
+/* Presentación */
+
+.presentacion {
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid #303030;
+}
+
+h1 {
+  margin: 1.75rem 0;
+  color: #f2efe8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+h1 span {
+  color: #d6c493;
+}
+
+.presentacion__detalle {
+  margin: 0;
+  color: #aaa;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+}
+
+/* Bloque editorial */
+
+.biografia {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding: 4rem 0;
+}
+
+.identidad {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #39352b;
+  background:
+    radial-gradient(
+      ellipse at 25% 15%,
+      rgb(214 196 147 / 14%),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #191a18, #0e0e0e 70%);
+}
+
+.identidad::before {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  z-index: -1;
+  border: 1px solid rgb(214 196 147 / 16%);
+}
+
+.identidad::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  z-index: -1;
+  border: 1px solid rgb(214 196 147 / 12%);
+  border-radius: 50%;
+}
+
+.identidad__monograma {
+  color: #d6c493;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(6rem, 12vw, 11rem);
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.09em;
+}
+
+.identidad__firma {
+  margin-top: 2rem;
+  color: #e0d8c5;
+  font-size: 0.875rem;
+  letter-spacing: 0.25em;
+}
+
+.identidad__disciplina {
+  margin-top: 0.75rem;
+  color: #999;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+}
+
+h2 {
+  margin: 1.5rem 0 2rem;
+  color: #f2efe8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h2 em {
+  display: block;
+  color: #d6c493;
+  font-weight: 400;
+}
+
+.biografia__introduccion {
+  margin: 0 0 1.25rem;
+  color: #eee;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.biografia__descripcion {
+  max-width: 34rem;
+  margin: 0;
+  color: #aaa;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.contacto {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid #d6c493;
+  background: transparent;
+  color: #d6c493;
+  font-size: 1rem;
+  text-decoration: none;
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+
+.contacto:hover {
+  background: #d6c493;
+  color: #080808;
+}
+
+.contacto:focus-visible {
+  outline: 2px solid #d6c493;
+  outline-offset: 5px;
+}
+
+/* Especialidades */
+
+.especialidades {
+  padding-top: 2rem;
+  border-top: 1px solid #303030;
+}
+
+.especialidades ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.especialidades li {
+  color: #bbb;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Móvil */
+
+@media (max-width: 750px) {
+  .sobre-mi {
+    padding-top: 3rem;
+  }
+
+  h1 span {
+    display: block;
+    margin-top: 0.15em;
+  }
+
+  .biografia {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 0;
+  }
+
+  .identidad {
+    width: 100%;
+    min-height: 320px;
+    aspect-ratio: 5 / 4;
+  }
+
+  .identidad__monograma {
+    font-size: 7rem;
+  }
+
+  .especialidades ul {
+    gap: 0.75rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacto {
+    transition: none;
+  }
+}

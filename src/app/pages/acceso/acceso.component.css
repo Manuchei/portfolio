@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.acceso {
+  display: grid;
+  place-items: center;
+  min-height: 80svh;
+  padding: 3rem 1.25rem;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgb(214 196 147 / 8%),
+    transparent 65%
+  );
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 480px;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid #39352b;
+  background: #101010;
+}
+
+.etiqueta {
+  margin: 0;
+  color: #d6c493;
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 1.5rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.introduccion {
+  margin-bottom: 2rem;
+  color: #aaa;
+  line-height: 1.7;
+}
+
+label {
+  display: block;
+  margin: 1.25rem 0 0.75rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #444;
+  border-radius: 0;
+  background: #080808;
+  color: #f2f2f2;
+  font: inherit;
+  color-scheme: dark;
+}
+
+button {
+  width: 100%;
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #d6c493;
+  background: #d6c493;
+  color: #080808;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e5d7b5;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #d6c493;
+  outline-offset: 4px;
+}
+
+.error {
+  margin: 1rem 0 0;
+  color: #e8b5aa;
+  line-height: 1.6;
+}

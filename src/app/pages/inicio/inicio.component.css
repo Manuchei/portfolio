@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.portada {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 80svh;
+  padding: 5rem 1.5rem;
+  overflow: hidden;
+  background: #080808;
+}
+
+.portada__imagen {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 20%),
+    rgb(0 0 0 / 35%) 60%,
+    #080808
+  );
+}
+
+.portada__contenido {
+  width: 100%;
+  max-width: 60rem;
+  text-align: center;
+}
+
+.portada__etiqueta {
+  margin: 0 0 1.5rem;
+  color: #d6c493;
+  font-size: 0.875rem;
+  letter-spacing: 0.35em;
+}
+
+h1 {
+  margin: 0;
+  color: #f5f2eb;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+}
+
+.portada__descripcion {
+  margin: 1.5rem 0 2.5rem;
+  color: #e0e0e0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.portada__enlace {
+  display: inline-block;
+  padding: 1rem 1.75rem;
+  border: 1px solid #d6c493;
+  color: #d6c493;
+  font-size: 1rem;
+  text-decoration: none;
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+
+.portada__enlace:hover {
+  background: #d6c493;
+  color: #080808;
+}
+
+.portada__enlace:focus-visible {
+  outline: 2px solid #f5f2eb;
+  outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .portada {
+    min-height: 70svh;
+    padding: 4rem 1.25rem;
+  }
+}

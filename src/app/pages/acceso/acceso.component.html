@@ -1,0 +1,50 @@
+<section class="acceso" aria-labelledby="titulo-acceso">
+  <div class="tarjeta">
+    <p class="etiqueta">EVA GAINZARAIN</p>
+
+    <h1 id="titulo-acceso">Tu espacio creativo.</h1>
+
+    <p class="introduccion">
+      Accede para gestionar tus reportajes y fotografías.
+    </p>
+
+    <form
+      #formulario="ngForm"
+      (ngSubmit)="entrar()"
+      [attr.aria-busy]="cargando"
+    >
+      <label for="usuario">Usuario</label>
+      <input
+        id="usuario"
+        name="usuario"
+        type="text"
+        autocomplete="username"
+        [(ngModel)]="usuario"
+        [disabled]="cargando"
+        required
+      />
+
+      <label for="password">Contraseña</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="password"
+        [disabled]="cargando"
+        required
+      />
+
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="cargando || formulario.invalid"
+      >
+        {{ cargando ? 'Accediendo…' : 'Entrar al panel' }}
+      </button>
+    </form>
+  </div>
+</section>
