@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
+
 import { authGuard } from './core/guards/auth.guard';
+import { cambiosPendientesGuard } from './core/guards/cambios-pendientes.guard';
 
 export const routes: Routes = [
   {
@@ -33,8 +35,19 @@ export const routes: Routes = [
     title: 'Contacto | Eva Gainzarain',
   },
   {
+    path: 'admin/inicio',
+    canActivate: [authGuard],
+    canDeactivate: [cambiosPendientesGuard],
+    loadComponent: () =>
+      import('./pages/admin-inicio/admin-inicio.component').then(
+        (m) => m.AdminInicioComponent,
+      ),
+    title: 'Editar Inicio | Eva Gainzarain',
+  },
+  {
     path: 'admin',
     canActivate: [authGuard],
+    canDeactivate: [cambiosPendientesGuard],
     loadComponent: () =>
       import('./pages/admin/admin.component').then((m) => m.AdminComponent),
     title: 'Administración | Eva Gainzarain',

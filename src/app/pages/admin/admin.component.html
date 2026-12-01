@@ -2,14 +2,27 @@
     <header class="admin__cabecera">
         <div>
             <p class="etiqueta">TU ESPACIO CREATIVO</p>
-            <h1 id="titulo-admin">Nuevo reportaje</h1>
+
+            <h1 id="titulo-admin">
+                @if (vista === 'lista') {
+                Mis reportajes
+                } @else {
+                {{ reportajeId === null ? 'Nuevo reportaje' : titulo }}
+                }
+            </h1>
+
             <p class="admin__descripcion">
-                Prepara una nueva historia para tu portfolio.
+                @if (vista === 'lista') {
+                Organiza tus historias y decide cuáles compartir.
+                } @else if (reportajeId === null) {
+                Empieza por los detalles y después añade tus fotografías.
+                } @else {
+                Borrador #{{ reportajeId }} · Los cambios seguirán siendo privados hasta que publiques.
+                }
             </p>
         </div>
 
-        <button class="boton-salir" type="button" [disabled]="cerrandoSesion || guardando || subiendo"
-            (click)="cerrarSesion()">
+        <button class="boton-salir" type="button" [disabled]="ocupado" (click)="cerrarSesion()">
             {{ cerrandoSesion ? 'Cerrando sesión…' : 'Cerrar sesión' }}
         </button>
     </header>
@@ -18,90 +31,286 @@
     <p class="error-sesion" role="alert">{{ errorSesion }}</p>
     }
 
+    @if (vista === 'lista') {
+    <div class="lista">
+        <div class="lista__barra">
+            <p>Un nuevo reportaje, una nueva historia.</p>
+
+            <button class="boton" type="button" [disabled]="ocupado" (click)="nuevoReportaje()">
+                <span aria-hidden="true">+</span>
+                Nuevo reportaje
+            </button>
+            <button class="boton boton--secundario" type="button" [disabled]="ocupado" (click)="editarInicio()">
+                Editar página de Inicio
+            </button>
+        </div>
+
+        @if (mensajePublicacion) {
+        <p class="guardado__exito aviso" role="status">{{ mensajePublicacion }}</p>
+        }
+
+        @if (mensajeEliminacionReportaje) {
+        <p class="guardado__exito aviso" role="status">{{ mensajeEliminacionReportaje }}</p>
+        }
+
+        @if (errorEliminacionReportaje) {
+        <p class="error-sesion" role="alert">{{ errorEliminacionReportaje }}</p>
+        }
+
+        <section class="borradores" aria-labelledby="titulo-borradores"
+            [attr.aria-busy]="cargandoBorradores || abriendoBorrador || eliminandoReportajeId !== null">
+
+            <div class="borradores__cabecera">
+                <div>
+                    <h2 id="titulo-borradores">Tus borradores</h2>
+                    <p class="seccion__descripcion">Historias que todavía estás preparando.</p>
+                </div>
+
+                <button class="boton-salir" type="button" [disabled]="cargandoBorradores || ocupado"
+                    (click)="cargarBorradores()">
+                    {{ cargandoBorradores ? 'Cargando…' : 'Actualizar' }}
+                </button>
+            </div>
+
+            @if (errorBorradores) {
+            <p class="error-sesion" role="alert">{{ errorBorradores }}</p>
+            }
+
+            @if (abriendoBorrador) {
+            <p class="borradores__mensaje" role="status">
+                Abriendo el borrador y sus fotografías…
+            </p>
+            }
+
+            @if (eliminandoReportajeId !== null) {
+            <p class="borradores__mensaje" role="status">
+                Eliminando el reportaje y sus fotografías…
+            </p>
+            }
+
+            @if (cargandoBorradores) {
+            <p class="borradores__mensaje" role="status">Cargando borradores…</p>
+            } @else {
+            <ul class="borradores__lista">
+                @for (borrador of borradores; track borrador.id) {
+                <li class="borrador">
+                    <div class="borrador__datos">
+                        <span class="borrador__estado">Borrador</span>
+                        <h3>{{ borrador.titulo }}</h3>
+                        <p>{{ borrador.categoria }}</p>
+                    </div>
+
+                    <div class="borrador__acciones">
+                        <button class="boton-abrir" type="button" [disabled]="ocupado"
+                            [attr.aria-label]="'Editar reportaje: ' + borrador.titulo"
+                            (click)="abrirBorrador(borrador)">
+                            Editar reportaje
+                        </button>
+
+                        <button class="boton-eliminar" type="button" [disabled]="ocupado"
+                            [attr.aria-label]="'Eliminar reportaje: ' + borrador.titulo"
+                            (click)="eliminarBorrador(borrador)">
+                            {{ eliminandoReportajeId === borrador.id ? 'Eliminando…' : 'Eliminar reportaje' }}
+                        </button>
+                    </div>
+                </li>
+                } @empty {
+                @if (!errorBorradores) {
+                <li class="estado-vacio">
+                    <h3>Tu próxima historia empieza aquí</h3>
+                    <p>Crea un reportaje para empezar a preparar tu próxima galería.</p>
+                    <button class="boton boton--secundario" type="button" [disabled]="ocupado"
+                        (click)="nuevoReportaje()">
+                        Crear mi primer borrador
+                    </button>
+                </li>
+                }
+                }
+            </ul>
+            }
+        </section>
+
+        <section class="borradores" aria-labelledby="titulo-publicados"
+            [attr.aria-busy]="cargandoPublicados || retirandoPublicacion">
+
+            <div class="borradores__cabecera">
+                <div>
+                    <h2 id="titulo-publicados">En tu portfolio</h2>
+                    <p class="seccion__descripcion">Reportajes que tus visitantes ya pueden ver.</p>
+                </div>
+
+                <button class="boton-salir" type="button" [disabled]="cargandoPublicados || ocupado"
+                    (click)="cargarPublicados()">
+                    {{ cargandoPublicados ? 'Cargando…' : 'Actualizar' }}
+                </button>
+            </div>
+
+            @if (mensajeRetirada) {
+            <p class="guardado__exito" role="status">{{ mensajeRetirada }}</p>
+            }
+
+            @if (errorPublicados) {
+            <p class="error-sesion" role="alert">{{ errorPublicados }}</p>
+            }
+
+            @if (retirandoPublicacion) {
+            <p class="borradores__mensaje" role="status">Retirando publicación…</p>
+            }
+
+            @if (cargandoPublicados) {
+            <p class="borradores__mensaje" role="status">Cargando reportajes publicados…</p>
+            } @else {
+            <ul class="borradores__lista">
+                @for (reportaje of publicados; track reportaje.id) {
+                <li class="borrador">
+                    <div class="borrador__datos">
+                        <span class="borrador__estado borrador__estado--publicado">Publicado</span>
+                        <h3>{{ reportaje.titulo }}</h3>
+                        <p>{{ reportaje.categoria }}</p>
+                    </div>
+
+                    <div class="borrador__acciones">
+                        <button class="boton-abrir" type="button" [disabled]="ocupado"
+                            [attr.aria-label]="'Volver a borrador: ' + reportaje.titulo"
+                            (click)="retirarPublicacion(reportaje)">
+                            Volver a borrador
+                        </button>
+                    </div>
+                </li>
+                } @empty {
+                @if (!errorPublicados) {
+                <li class="estado-vacio">
+                    <h3>Todavía no has publicado reportajes</h3>
+                    <p>Cuando publiques un borrador, aparecerá aquí y en tu portfolio.</p>
+                </li>
+                }
+                }
+            </ul>
+            }
+        </section>
+    </div>
+    } @else {
+    <div class="editor__barra">
+        <button class="boton-volver" type="button" [disabled]="ocupado" (click)="volverALista()">
+            <span aria-hidden="true">←</span>
+            Mis reportajes
+        </button>
+
+        <span class="editor__estado" aria-live="polite">
+            @if (hayContenidoSinGuardar) {
+            Cambios pendientes
+            } @else if (reportajeId !== null) {
+            Borrador guardado
+            } @else {
+            Nuevo borrador
+            }
+        </span>
+    </div>
+
     <div class="editor">
-        <div class="detalles">
-            <h2>Detalles del reportaje</h2>
+        <section class="detalles" aria-labelledby="titulo-detalles">
+            <div class="panel__cabecera">
+                <span class="paso" aria-hidden="true">1</span>
+                <div>
+                    <h2 id="titulo-detalles">Detalles del reportaje</h2>
+                    <p class="seccion__descripcion">Ponle nombre a tu historia.</p>
+                </div>
+            </div>
 
             <label for="titulo">Título</label>
-            <input id="titulo" type="text" [(ngModel)]="titulo"
-                [disabled]="guardando || cerrandoSesion || reportajeId !== null"
+            <input id="titulo" type="text" [(ngModel)]="titulo" [disabled]="ocupado"
                 placeholder="Por ejemplo: Una tarde en la costa" maxlength="120" />
 
             <label for="categoria">Categoría</label>
-            <select id="categoria" [(ngModel)]="categoria"
-                [disabled]="guardando || cerrandoSesion || reportajeId !== null">
+            <select id="categoria" [(ngModel)]="categoria" [disabled]="ocupado">
                 <option value="" disabled>Selecciona una categoría</option>
-
                 @for (item of categorias; track item) {
                 <option [value]="item">{{ item }}</option>
                 }
             </select>
 
             <label for="descripcion">Descripción</label>
-            <textarea id="descripcion" [(ngModel)]="descripcion"
-                [disabled]="guardando || cerrandoSesion || reportajeId !== null" rows="5"
-                placeholder="Cuenta brevemente la historia de este reportaje" maxlength="2000"></textarea>
+            <textarea id="descripcion" [(ngModel)]="descripcion" [disabled]="ocupado" rows="5" maxlength="2000"
+                placeholder="Cuenta brevemente la historia de este reportaje"></textarea>
 
-            <div class="guardado" [attr.aria-busy]="guardando">
-                <button class="boton" type="button" [disabled]="
-            guardando ||
-            cerrandoSesion ||
-            subiendo ||
-            reportajeId !== null
-          " (click)="guardarBorrador()">
-                    {{
-                    guardando
-                    ? 'Guardando…'
-                    : reportajeId !== null
-                    ? 'Borrador guardado'
-                    : 'Guardar borrador'
-                    }}
-                </button>
+            <div class="guardado" [attr.aria-busy]="guardando || publicando">
+                <div class="guardado__acciones">
+                    <button class="boton boton--secundario" type="button" [disabled]="ocupado"
+                        (click)="guardarBorrador()">
+                        {{
+                        guardando
+                        ? 'Guardando…'
+                        : reportajeId === null
+                        ? 'Guardar borrador'
+                        : 'Guardar cambios'
+                        }}
+                    </button>
 
-                @if (mensajeGuardado) {
-                <p class="guardado__exito" role="status">
-                    {{ mensajeGuardado }}
+                    @if (reportajeId !== null) {
+                    <button class="boton" type="button" [disabled]="ocupado" (click)="publicarReportaje()">
+                        {{ publicando ? 'Publicando…' : 'Publicar reportaje' }}
+                    </button>
+                    }
+                </div>
+
+                @if (detallesModificados) {
+                <p class="nota" role="status">Tienes detalles sin guardar.</p>
+                } @else if (mensajeGuardado) {
+                <p class="guardado__exito" role="status">{{ mensajeGuardado }}</p>
+                }
+
+                @if (hayTextosAlternativosSinGuardar) {
+                <p class="nota" role="status">
+                    Tienes descripciones de fotografías sin guardar.
+                    Abre «Editar descripción» en las fotos modificadas y pulsa «Guardar texto».
                 </p>
                 }
 
                 @if (errorGuardado) {
-                <p class="error-sesion" role="alert">
-                    {{ errorGuardado }}
-                </p>
+                <p class="error-sesion" role="alert">{{ errorGuardado }}</p>
+                }
+
+                @if (errorPublicacion) {
+                <p class="error-sesion" role="alert">{{ errorPublicacion }}</p>
                 }
 
                 <p class="nota">
-                    El borrador no aparece en el portfolio público.
-                    Guarda los detalles y después sube las fotografías.
+                    Guarda los detalles, sube las fotografías y elige una portada.
+                    Tu reportaje será privado hasta que pulses «Publicar reportaje».
                 </p>
             </div>
-        </div>
+        </section>
 
-        <div class="fotografias">
+        <section class="fotografias" aria-labelledby="titulo-fotografias">
             <div class="fotografias__cabecera">
-                <h2>Fotografías</h2>
-                <span aria-live="polite">
-                    {{ fotos.length }} seleccionadas
+                <div class="panel__cabecera">
+                    <span class="paso" aria-hidden="true">2</span>
+                    <div>
+                        <h2 id="titulo-fotografias">Fotografías</h2>
+                        <p class="seccion__descripcion">Selecciona, ordena y elige tu portada.</p>
+                    </div>
+                </div>
+
+                <span class="fotografias__contador" aria-live="polite">
+                    {{ totalSubidas }} guardadas · {{ pendientes }} pendientes
                 </span>
             </div>
 
             <div class="subida">
                 <span class="subida__simbolo" aria-hidden="true">+</span>
-                <h3>Tu próxima historia empieza aquí</h3>
-                <p>Selecciona una o varias fotografías.</p>
+
+                <div>
+                    <h3>Añade fotografías</h3>
+                    <p>JPG, PNG o WebP · Hasta 10 MB por foto</p>
+                </div>
 
                 <input #selectorFotos class="input-archivo" type="file" accept="image/jpeg,image/png,image/webp"
-                    multiple aria-label="Seleccionar fotografías" [disabled]="subiendo || cerrandoSesion"
+                    multiple aria-label="Seleccionar fotografías" [disabled]="ocupado"
                     (change)="seleccionarFotos($event)" />
 
-                <button class="boton" type="button" [disabled]="subiendo || cerrandoSesion"
-                    (click)="selectorFotos.click()">
+                <button class="boton" type="button" [disabled]="ocupado" (click)="selectorFotos.click()">
                     Seleccionar fotografías
                 </button>
-
-                <p class="subida__formatos">
-                    JPG, PNG o WebP · Hasta 10 MB por foto
-                </p>
             </div>
 
             @if (errores.length) {
@@ -112,62 +321,254 @@
             </ul>
             }
 
-            <div class="previews">
-                @for (foto of fotos; track foto.preview; let i = $index) {
-                <figure class="preview" [class.preview--guardada]="foto.guardada">
-                    <img [src]="foto.preview" [alt]="foto.archivo.name" />
+            <div class="acciones-subida" [attr.aria-busy]="subiendo">
+                <div class="acciones-subida__barra">
+                    <button class="boton boton--secundario" type="button"
+                        [disabled]="reportajeId === null || pendientes === 0 || ocupado" (click)="subirFotografias()">
+                        {{ subiendo ? 'Subiendo fotografías…' : 'Subir fotografías' }}
+                    </button>
+
+                    <p class="acciones-subida__ayuda" aria-live="polite">
+                        @if (reportajeId === null) {
+                        Guarda primero el borrador para subir sus fotografías.
+                        } @else if (pendientes > 0) {
+                        {{ pendientes }} fotografías pendientes de subir.
+                        } @else {
+                        No hay fotografías pendientes.
+                        }
+                    </p>
+                </div>
+
+                @if (mensajeSubida) {
+                <p class="guardado__exito" role="status">{{ mensajeSubida }}</p>
+                }
+
+                @if (errorSubida) {
+                <p class="error-sesion" role="alert">{{ errorSubida }}</p>
+                }
+            </div>
+
+            @if (cambiandoPortada) {
+            <p class="nota" role="status">Cambiando portada…</p>
+            }
+            @if (mensajePortada) {
+            <p class="guardado__exito" role="status">{{ mensajePortada }}</p>
+            }
+            @if (errorPortada) {
+            <p class="error-sesion" role="alert">{{ errorPortada }}</p>
+            }
+
+            @if (eliminandoFotografia) {
+            <p class="nota" role="status">Eliminando fotografía…</p>
+            }
+            @if (mensajeEliminacion) {
+            <p class="guardado__exito" role="status">{{ mensajeEliminacion }}</p>
+            }
+            @if (errorEliminacion) {
+            <p class="error-sesion" role="alert">{{ errorEliminacion }}</p>
+            }
+
+            @if (ordenandoFotografias) {
+            <p class="nota" role="status">Guardando el orden…</p>
+            }
+            @if (mensajeOrden) {
+            <p class="guardado__exito" role="status">{{ mensajeOrden }}</p>
+            }
+            @if (errorOrden) {
+            <p class="error-sesion" role="alert">{{ errorOrden }}</p>
+            }
+
+            @if (guardandoTextoAlternativo) {
+            <p class="nota" role="status">Guardando texto alternativo…</p>
+            }
+            @if (mensajeTextoAlternativo) {
+            <p class="guardado__exito" role="status">{{ mensajeTextoAlternativo }}</p>
+            }
+            @if (errorTextoAlternativo) {
+            <p class="error-sesion" role="alert">{{ errorTextoAlternativo }}</p>
+            }
+
+            <div class="previews" [attr.aria-busy]="
+                cambiandoPortada ||
+                eliminandoFotografia ||
+                ordenandoFotografias ||
+                guardandoTextoAlternativo
+            ">
+                @for (foto of fotosRecuperadas; track foto.id) {
+                <figure class="preview" [class.preview--portada]="foto.portada">
+                    <div class="preview__imagen">
+                        <img [src]="
+                            '/api/admin/reportajes/' + foto.reportajeId +
+                            '/fotografias/' + foto.id + '/archivo'
+                        " [alt]="foto.textoAlternativo || foto.nombreOriginal" loading="lazy" />
+
+                        @if (foto.portada) {
+                        <span class="preview__insignia">Portada</span>
+                        }
+                    </div>
 
                     <figcaption>
-                        <span>{{ foto.archivo.name }}</span>
+                        <span class="preview__nombre">{{ foto.nombreOriginal }}</span>
+                        <p class="preview__estado">Posición {{ foto.orden + 1 }} · Guardada</p>
 
-                        @if (foto.guardada) {
-                        <p class="preview__estado">Guardada</p>
+                        <div class="preview__acciones">
+                            <div class="preview__orden">
+                                <button class="preview__boton preview__boton--orden" type="button"
+                                    [disabled]="ocupado || !puedeMover(foto, 'ANTES')"
+                                    [attr.aria-label]="'Mover antes: ' + foto.nombreOriginal"
+                                    (click)="moverFotografia(foto, 'ANTES')">
+                                    ← Antes
+                                </button>
+
+                                <button class="preview__boton preview__boton--orden" type="button"
+                                    [disabled]="ocupado || !puedeMover(foto, 'DESPUES')"
+                                    [attr.aria-label]="'Mover después: ' + foto.nombreOriginal"
+                                    (click)="moverFotografia(foto, 'DESPUES')">
+                                    Después →
+                                </button>
+                            </div>
+
+                            @if (!foto.portada) {
+                            <button class="preview__boton preview__boton--portada" type="button" [disabled]="ocupado"
+                                [attr.aria-label]="'Elegir como portada: ' + foto.nombreOriginal"
+                                (click)="elegirPortada(foto)">
+                                Elegir portada
+                            </button>
+                            }
+
+                            <button class="preview__boton preview__boton--eliminar" type="button" [disabled]="ocupado"
+                                [attr.aria-label]="'Eliminar fotografía: ' + foto.nombreOriginal"
+                                (click)="eliminarFotografiaGuardada(foto)">
+                                Eliminar
+                            </button>
+                        </div>
+
+                        <details class="preview__texto">
+                            <summary>
+                                Editar descripción
+                                @if (textoAlternativoModificado(foto)) {
+                                <span class="preview__pendiente">Sin guardar</span>
+                                }
+                            </summary>
+
+                            <div class="preview__texto-contenido">
+                                <label [for]="'texto-alt-' + foto.id">Texto alternativo</label>
+
+                                <textarea [id]="'texto-alt-' + foto.id" [ngModel]="textoAlternativoActual(foto)"
+                                    (ngModelChange)="textosAlternativos[foto.id] = $event" [disabled]="ocupado"
+                                    [attr.aria-describedby]="'ayuda-alt-' + foto.id" rows="3" maxlength="300"
+                                    placeholder="Describe brevemente lo que se ve"></textarea>
+
+                                <p class="preview__ayuda" [id]="'ayuda-alt-' + foto.id">
+                                    Ayuda a quienes usan lectores de pantalla.
+                                    Máximo 300 caracteres.
+                                </p>
+
+                                <button class="preview__boton preview__boton--portada" type="button"
+                                    [disabled]="ocupado || !textoAlternativoModificado(foto)"
+                                    [attr.aria-label]="'Guardar texto alternativo: ' + foto.nombreOriginal"
+                                    (click)="guardarTextoAlternativo(foto)">
+                                    Guardar texto
+                                </button>
+                            </div>
+                        </details>
+                    </figcaption>
+                </figure>
+                }
+
+                @for (foto of fotos; track foto.preview; let i = $index) {
+                <figure class="preview" [class.preview--portada]="foto.guardada?.portada">
+                    <div class="preview__imagen">
+                        <img [src]="foto.preview" [alt]="foto.guardada?.textoAlternativo || foto.archivo.name" />
+
+                        @if (foto.guardada?.portada) {
+                        <span class="preview__insignia">Portada</span>
+                        }
+                    </div>
+
+                    <figcaption>
+                        <span class="preview__nombre">{{ foto.archivo.name }}</span>
+
+                        @if (foto.guardada; as guardada) {
+                        <p class="preview__estado">Posición {{ guardada.orden + 1 }} · Guardada</p>
+
+                        <div class="preview__acciones">
+                            <div class="preview__orden">
+                                <button class="preview__boton preview__boton--orden" type="button"
+                                    [disabled]="ocupado || !puedeMover(guardada, 'ANTES')"
+                                    [attr.aria-label]="'Mover antes: ' + foto.archivo.name"
+                                    (click)="moverFotografia(guardada, 'ANTES')">
+                                    ← Antes
+                                </button>
+
+                                <button class="preview__boton preview__boton--orden" type="button"
+                                    [disabled]="ocupado || !puedeMover(guardada, 'DESPUES')"
+                                    [attr.aria-label]="'Mover después: ' + foto.archivo.name"
+                                    (click)="moverFotografia(guardada, 'DESPUES')">
+                                    Después →
+                                </button>
+                            </div>
+
+                            @if (!guardada.portada) {
+                            <button class="preview__boton preview__boton--portada" type="button" [disabled]="ocupado"
+                                [attr.aria-label]="'Elegir como portada: ' + foto.archivo.name"
+                                (click)="elegirPortada(guardada)">
+                                Elegir portada
+                            </button>
+                            }
+
+                            <button class="preview__boton preview__boton--eliminar" type="button" [disabled]="ocupado"
+                                [attr.aria-label]="'Eliminar fotografía: ' + foto.archivo.name"
+                                (click)="eliminarFotografiaGuardada(guardada)">
+                                Eliminar
+                            </button>
+                        </div>
+
+                        <details class="preview__texto">
+                            <summary>
+                                Editar descripción
+                                @if (textoAlternativoModificado(guardada)) {
+                                <span class="preview__pendiente">Sin guardar</span>
+                                }
+                            </summary>
+
+                            <div class="preview__texto-contenido">
+                                <label [for]="'texto-alt-' + guardada.id">Texto alternativo</label>
+
+                                <textarea [id]="'texto-alt-' + guardada.id" [ngModel]="textoAlternativoActual(guardada)"
+                                    (ngModelChange)="textosAlternativos[guardada.id] = $event" [disabled]="ocupado"
+                                    [attr.aria-describedby]="'ayuda-alt-' + guardada.id" rows="3" maxlength="300"
+                                    placeholder="Describe brevemente lo que se ve"></textarea>
+
+                                <p class="preview__ayuda" [id]="'ayuda-alt-' + guardada.id">
+                                    Ayuda a quienes usan lectores de pantalla.
+                                    Máximo 300 caracteres.
+                                </p>
+
+                                <button class="preview__boton preview__boton--portada" type="button"
+                                    [disabled]="ocupado || !textoAlternativoModificado(guardada)"
+                                    [attr.aria-label]="'Guardar texto alternativo: ' + foto.archivo.name"
+                                    (click)="guardarTextoAlternativo(guardada)">
+                                    Guardar texto
+                                </button>
+                            </div>
+                        </details>
                         } @else {
-                        <button type="button" [disabled]="subiendo || cerrandoSesion"
-                            [attr.aria-label]="'Eliminar ' + foto.archivo.name" (click)="eliminarFoto(i)">
-                            Eliminar
-                        </button>
+                        <p class="preview__estado preview__estado--pendiente">Pendiente de subir</p>
+
+                        <div class="preview__acciones">
+                            <button class="preview__boton preview__boton--eliminar" type="button" [disabled]="ocupado"
+                                [attr.aria-label]="'Quitar fotografía pendiente: ' + foto.archivo.name"
+                                (click)="eliminarFoto(i)">
+                                Quitar selección
+                            </button>
+                        </div>
                         }
                     </figcaption>
                 </figure>
                 }
             </div>
-
-            <div class="acciones-subida" [attr.aria-busy]="subiendo">
-                <button class="boton" type="button" [disabled]="
-            reportajeId === null ||
-            pendientes === 0 ||
-            subiendo ||
-            guardando ||
-            cerrandoSesion
-          " (click)="subirFotografias()">
-                    {{
-                    subiendo
-                    ? 'Subiendo fotografías…'
-                    : 'Subir fotografías'
-                    }}
-                </button>
-
-                <p class="nota" aria-live="polite">
-                    @if (reportajeId === null) {
-                    Guarda primero el borrador para subir sus fotografías.
-                    } @else {
-                    {{ totalSubidas }} guardadas · {{ pendientes }} pendientes
-                    }
-                </p>
-
-                @if (mensajeSubida) {
-                <p class="guardado__exito" role="status">
-                    {{ mensajeSubida }}
-                </p>
-                }
-
-                @if (errorSubida) {
-                <p class="error-sesion" role="alert">
-                    {{ errorSubida }}
-                </p>
-                }
-            </div>
-        </div>
+        </section>
     </div>
+    }
 </section>

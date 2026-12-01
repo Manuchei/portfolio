@@ -1,3 +1,14 @@
+:host {
+  display: block;
+}
+
+.portfolio,
+.portfolio *,
+.visor,
+.visor * {
+  box-sizing: border-box;
+}
+
 .portfolio {
   max-width: 1440px;
   margin: 0 auto;
@@ -7,6 +18,7 @@
 .etiqueta {
   color: #d6c493;
   font-size: 0.875rem;
+  line-height: 1.6;
   letter-spacing: 0.25em;
 }
 
@@ -24,22 +36,30 @@ h1 {
   gap: 0.75rem;
 }
 
-.filtros button {
+.filtros button,
+.boton {
   padding: 0.75rem 1.25rem;
   border: 1px solid #444;
   background: transparent;
   color: #ccc;
+  font: inherit;
   cursor: pointer;
 }
 
 .filtros button:hover,
-.filtros button.activo {
+.filtros button.activo,
+.boton:hover:not(:disabled) {
   border-color: #d6c493;
   background: #d6c493;
   color: #080808;
 }
 
-.filtros button:focus-visible {
+.boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
   outline: 2px solid #d6c493;
   outline-offset: 4px;
 }
@@ -54,18 +74,20 @@ h1 {
 }
 
 .fotografia {
+  min-width: 0;
   margin: 0;
 }
 
 .fotografia__abrir {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
+  overflow: hidden;
   border: none;
   border-radius: 0;
-  background: transparent;
-  cursor: zoom-in;
-  overflow: hidden;
+  background: #151515;
+  cursor: pointer;
 }
 
 .fotografia__abrir img {
@@ -73,11 +95,23 @@ h1 {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  transition: transform 200ms ease;
 }
 
-.fotografia__abrir:focus-visible {
-  outline: 2px solid #d6c493;
-  outline-offset: 4px;
+.fotografia__abrir:hover img {
+  transform: scale(1.03);
+}
+
+.fotografia__ver {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2rem 1rem 1rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+  color: #fff;
+  font-size: 0.875rem;
+  text-align: left;
 }
 
 .fotografia figcaption {
@@ -86,8 +120,10 @@ h1 {
 
 .fotografia h2 {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 1.125rem;
   font-weight: 400;
+  line-height: 1.5;
 }
 
 .fotografia p {
@@ -96,14 +132,23 @@ h1 {
   font-size: 0.875rem;
 }
 
-.sin-fotos {
-  grid-column: 1 / -1;
+.sin-fotos,
+.mensaje {
   padding: 3rem 0;
   color: #aaa;
+  line-height: 1.7;
   text-align: center;
 }
 
-/* Visor ampliado */
+.sin-fotos {
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: #e8b5aa;
+}
+
+/* Visor */
 
 dialog.visor {
   position: fixed;
@@ -126,16 +171,40 @@ dialog.visor {
 
 .visor__contenido {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  width: fit-content;
-  max-width: 100%;
+  width: min(1200px, 100%);
   min-height: 100%;
   margin: 0 auto;
-  padding: 5rem 1.5rem 2rem;
+  padding: 5rem 2rem 2rem;
+}
+
+.visor__cabecera {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.visor__cabecera .etiqueta {
+  margin: 0 0 0.75rem;
+}
+
+.visor__cabecera h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 400;
+}
+
+.visor__descripcion {
+  margin: 1rem 0 0;
+  overflow-wrap: anywhere;
+  color: #aaa;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.visor__galeria {
+  width: 100%;
 }
 
 .visor__imagen {
@@ -143,12 +212,14 @@ dialog.visor {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(100dvh - 10rem);
+  max-height: 65dvh;
+  margin: 0 auto;
   object-fit: contain;
 }
 
 .visor__cerrar {
   position: fixed;
+  z-index: 1;
   top: 1rem;
   right: 1rem;
   display: grid;
@@ -170,19 +241,22 @@ dialog.visor {
   color: #080808;
 }
 
-.visor__cerrar:focus-visible {
-  outline: 2px solid #d6c493;
-  outline-offset: 4px;
+.visor__navegacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
-.visor__titulo {
-  margin: 0;
+.visor__contador {
+  min-width: 4rem;
   color: #d6c493;
-  font-size: 1rem;
+  font-size: 0.875rem;
   text-align: center;
 }
 
-/* Adaptación a tablet y móvil */
+/* Adaptación */
 
 @media (max-width: 1000px) {
   .galeria {
@@ -198,5 +272,20 @@ dialog.visor {
   .visor__contenido {
     padding-right: 1rem;
     padding-left: 1rem;
+  }
+
+  .visor__navegacion {
+    gap: 0.75rem;
+  }
+
+  .visor__navegacion .boton {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fotografia__abrir img {
+    transition: none;
   }
 }

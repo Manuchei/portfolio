@@ -13,39 +13,118 @@
         }
     </div>
 
-    <div class="galeria">
-        @for (foto of fotografiasFiltradas; track foto.id) {
-        <figure class="fotografia">
-            <button class="fotografia__abrir" type="button" [attr.aria-label]="'Ampliar ' + foto.titulo"
-                (click)="abrirFotografia(foto, visor)">
-                <img [src]="foto.imagen" [alt]="foto.titulo" loading="lazy" />
-            </button>
-
-            <figcaption>
-                <h2>{{ foto.titulo }}</h2>
-                <p>{{ foto.categoria }}</p>
-            </figcaption>
-        </figure>
-        } @empty {
-        <p class="sin-fotos">
-            Todavía no hay fotografías en esta categoría.
+    <div [attr.aria-busy]="cargando">
+        @if (cargando) {
+        <p class="mensaje" role="status">
+            Cargando reportajes…
         </p>
+        } @else if (errorCarga) {
+        <div class="mensaje">
+            <p class="error" role="alert">{{ errorCarga }}</p>
+
+            <button class="boton" type="button" (click)="cargarReportajes()">
+                Volver a intentar
+            </button>
+        </div>
+        } @else {
+        <div class="galeria">
+            @for (reportaje of reportajesFiltrados; track reportaje.id) {
+            <figure class="fotografia">
+                <button class="fotografia__abrir" type="button" [attr.aria-label]="'Ver reportaje: ' + reportaje.titulo"
+                    (click)="abrirReportaje(reportaje, visor)">
+
+                    <img [src]="urlPortada(reportaje.id)" [alt]="'Portada de ' + reportaje.titulo" loading="lazy"
+                        decoding="async" />
+
+                    <span class="fotografia__ver">
+                        Ver reportaje
+                    </span>
+                </button>
+
+                <figcaption>
+                    <h2>{{ reportaje.titulo }}</h2>
+                    <p>{{ nombreCategoria(reportaje.categoria) }}</p>
+                </figcaption>
+            </figure>
+            } @empty {
+            <p class="sin-fotos">
+                @if (categoriaSeleccionada === 'Todas') {
+                Todavía no hay reportajes publicados.
+                } @else {
+                Todavía no hay reportajes en esta categoría.
+                }
+            </p>
+            }
+        </div>
         }
     </div>
 </section>
 
-<dialog #visor class="visor" aria-label="Fotografía ampliada" (click)="cerrarDesdeFondo($event, visor)"
-    (close)="fotografiaSeleccionada = null">
-    @if (fotografiaSeleccionada; as foto) {
+<dialog #visor class="visor" aria-labelledby="titulo-visor" (click)="cerrarDesdeFondo($event, visor)"
+    (keydown)="manejarTeclado($event)" (close)="limpiarVisor()">
+
+    @if (reportajeSeleccionado; as reportaje) {
     <div class="visor__contenido">
-        <button class="visor__cerrar" type="button" aria-label="Cerrar fotografía" autofocus
+        <button class="visor__cerrar" type="button" aria-label="Cerrar reportaje" autofocus
             (click)="cerrarVisor(visor)">
             <span aria-hidden="true">×</span>
         </button>
 
-        <img class="visor__imagen" [src]="foto.imagen" [alt]="foto.titulo" />
+        <header class="visor__cabecera">
+            <p class="etiqueta">
+                {{ nombreCategoria(reportaje.categoria) }}
+            </p>
 
-        <p class="visor__titulo">{{ foto.titulo }}</p>
+            <h2 id="titulo-visor">{{ reportaje.titulo }}</h2>
+
+            @if (reportaje.descripcion) {
+            <p class="visor__descripcion">
+                {{ reportaje.descripcion }}
+            </p>
+            }
+        </header>
+
+        <div class="visor__galeria" [attr.aria-busy]="cargandoFotografias">
+
+            @if (cargandoFotografias) {
+            <p class="mensaje" role="status">
+                Cargando fotografías…
+            </p>
+            } @else if (errorFotografias) {
+            <div class="mensaje">
+                <p class="error" role="alert">
+                    {{ errorFotografias }}
+                </p>
+
+                <button class="boton" type="button" (click)="cargarFotografias()">
+                    Volver a intentar
+                </button>
+            </div>
+            } @else {
+            @if (fotografiaSeleccionada; as foto) {
+            <img class="visor__imagen" [src]="urlFotografia(foto)" [alt]="foto.textoAlternativo || reportaje.titulo" />
+
+            <nav class="visor__navegacion" aria-label="Fotografías del reportaje">
+
+                <button class="boton" type="button" [disabled]="fotografias.length < 2" (click)="anterior()">
+                    Anterior
+                </button>
+
+                <span class="visor__contador" role="status">
+                    {{ indiceFotografia + 1 }} / {{ fotografias.length }}
+                </span>
+
+                <button class="boton" type="button" [disabled]="fotografias.length < 2" (click)="siguiente()">
+                    Siguiente
+                </button>
+            </nav>
+            } @else {
+            <p class="mensaje">
+                Este reportaje no tiene fotografías disponibles.
+            </p>
+            }
+            }
+        </div>
     </div>
     }
 </dialog>

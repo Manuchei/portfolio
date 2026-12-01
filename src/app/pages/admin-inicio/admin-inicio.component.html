@@ -1,0 +1,122 @@
+<section class="configuracion" aria-labelledby="titulo-configuracion">
+    <button class="boton-volver" type="button" [disabled]="ocupado" (click)="volver()">
+        <span aria-hidden="true">←</span>
+        Volver al panel
+    </button>
+
+    <header class="cabecera">
+        <p class="etiqueta">TU ESPACIO CREATIVO</p>
+        <h1 id="titulo-configuracion">Página de Inicio</h1>
+        <p class="descripcion">
+            Elige la imagen y las palabras que darán la bienvenida a tu portfolio.
+        </p>
+    </header>
+
+    @if (cargando) {
+    <p class="nota" role="status">Cargando el contenido de Inicio…</p>
+    }
+
+    @if (errorCarga) {
+    <div class="aviso-error" role="alert">
+        <p>{{ errorCarga }}</p>
+        <button class="boton boton--secundario" type="button" [disabled]="ocupado" (click)="cargar()">
+            Volver a intentar
+        </button>
+    </div>
+    }
+
+    @if (cargado) {
+    <p class="aviso">
+        Los textos y la fotografía se guardan por separado.
+        Cada cambio guardado se publica directamente en Inicio.
+    </p>
+
+    <div class="editor">
+        <section class="panel" aria-labelledby="titulo-textos" [attr.aria-busy]="guardandoTextos">
+            <h2 id="titulo-textos">Los textos de bienvenida</h2>
+
+            <label for="etiqueta">Etiqueta superior</label>
+            <input id="etiqueta" type="text" [(ngModel)]="formulario.etiqueta" [disabled]="ocupado" maxlength="80"
+                placeholder="FOTOGRAFÍA" />
+
+            <label for="titulo">Título principal</label>
+            <input id="titulo" type="text" [(ngModel)]="formulario.titulo" [disabled]="ocupado" maxlength="120"
+                placeholder="Eva Gainzarain" />
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" [(ngModel)]="formulario.descripcion" [disabled]="ocupado" rows="4"
+                maxlength="500" placeholder="Imágenes con identidad propia."></textarea>
+
+            <label for="texto-enlace">Texto del botón</label>
+            <input id="texto-enlace" type="text" [(ngModel)]="formulario.textoEnlace" [disabled]="ocupado"
+                maxlength="80" placeholder="Explorar portfolio" />
+
+            <p class="ayuda">El botón seguirá llevando a tu portfolio.</p>
+
+            <button class="boton" type="button" [disabled]="ocupado || !textosModificados" (click)="guardarTextos()">
+                {{ guardandoTextos ? 'Guardando…' : 'Guardar textos' }}
+            </button>
+
+            @if (textosModificados) {
+            <p class="nota" role="status">Tienes textos sin guardar.</p>
+            } @else if (mensajeTextos) {
+            <p class="exito" role="status">{{ mensajeTextos }}</p>
+            }
+
+            @if (errorTextos) {
+            <p class="error" role="alert">{{ errorTextos }}</p>
+            }
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-imagen" [attr.aria-busy]="subiendoImagen">
+            <h2 id="titulo-imagen">Fotografía de fondo</h2>
+            <p class="ayuda">
+                Una imagen horizontal suele adaptarse mejor.
+                La vista previa muestra el recorte de la portada.
+            </p>
+
+            <figure class="vista-previa">
+                <img [src]="imagenMostrada" alt="Vista previa de la fotografía de Inicio" />
+                <figcaption>
+                    {{ archivoImagen ? 'Nueva fotografía · Pendiente de subir' : 'Fotografía actual' }}
+                </figcaption>
+            </figure>
+
+            <input #selectorImagen class="input-archivo" type="file" accept="image/jpeg,image/png,image/webp"
+                aria-label="Seleccionar fotografía de Inicio" [disabled]="ocupado"
+                (change)="seleccionarImagen($event)" />
+
+            <div class="acciones">
+                <button class="boton boton--secundario" type="button" [disabled]="ocupado"
+                    (click)="selectorImagen.click()">
+                    Seleccionar fotografía
+                </button>
+
+                @if (archivoImagen) {
+                <button class="boton-cancelar" type="button" [disabled]="ocupado" (click)="cancelarSeleccion()">
+                    Cancelar selección
+                </button>
+                }
+            </div>
+
+            <p class="ayuda">JPG, PNG o WebP · Hasta 10 MB</p>
+
+            @if (archivoImagen) {
+            <p class="nombre-archivo">{{ archivoImagen.name }}</p>
+
+            <button class="boton" type="button" [disabled]="ocupado" (click)="subirImagen()">
+                {{ subiendoImagen ? 'Subiendo fotografía…' : 'Guardar fotografía' }}
+            </button>
+            }
+
+            @if (mensajeImagen) {
+            <p class="exito" role="status">{{ mensajeImagen }}</p>
+            }
+
+            @if (errorImagen) {
+            <p class="error" role="alert">{{ errorImagen }}</p>
+            }
+        </section>
+    </div>
+    }
+</section>
