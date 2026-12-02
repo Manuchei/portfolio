@@ -35,6 +35,16 @@ export const routes: Routes = [
     title: 'Contacto | Eva Gainzarain',
   },
   {
+    path: 'admin/reportajes',
+    canActivate: [authGuard],
+    canDeactivate: [cambiosPendientesGuard],
+    loadComponent: () =>
+      import('./pages/admin-reportajes/admin-reportajes.component').then(
+        (m) => m.AdminReportajesComponent,
+      ),
+    title: 'Reportajes | Eva Gainzarain',
+  },
+  {
     path: 'admin/inicio',
     canActivate: [authGuard],
     canDeactivate: [cambiosPendientesGuard],
@@ -45,12 +55,35 @@ export const routes: Routes = [
     title: 'Editar Inicio | Eva Gainzarain',
   },
   {
-    path: 'admin',
+    path: 'admin/sobre-mi',
     canActivate: [authGuard],
     canDeactivate: [cambiosPendientesGuard],
     loadComponent: () =>
-      import('./pages/admin/admin.component').then((m) => m.AdminComponent),
-    title: 'Administración | Eva Gainzarain',
+      import('./pages/admin-sobre-mi/admin-sobre-mi.component').then(
+        (m) => m.AdminSobreMiComponent,
+      ),
+    title: 'Editar Sobre mí | Eva Gainzarain',
+  },
+  {
+    path: 'admin/contacto',
+    canActivate: [authGuard],
+    canDeactivate: [cambiosPendientesGuard],
+    loadComponent: () =>
+      import('./pages/admin-contacto/admin-contacto.component').then(
+        (m) => m.AdminContactoComponent,
+      ),
+    title: 'Editar Contacto | Eva Gainzarain',
+  },
+  {
+    path: 'admin',
+    pathMatch: 'full',
+    canActivate: [authGuard],
+    canDeactivate: [cambiosPendientesGuard],
+    loadComponent: () =>
+      import('./pages/panel-admin/panel-admin.component').then(
+        (m) => m.PanelAdminComponent,
+      ),
+    title: 'Panel de administración | Eva Gainzarain',
   },
   {
     path: 'acceso',

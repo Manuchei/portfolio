@@ -1,0 +1,133 @@
+<section class="configuracion" aria-labelledby="titulo-configuracion">
+    <button class="boton-volver" type="button" [disabled]="ocupado" (click)="volver()">
+        <span aria-hidden="true">←</span>
+        Volver al panel
+    </button>
+
+    <header class="cabecera">
+        <p class="etiqueta">TU ESPACIO CREATIVO</p>
+        <h1 id="titulo-configuracion">Página de Contacto</h1>
+        <p class="descripcion">
+            Actualiza tus datos y las palabras que invitan a conversar.
+        </p>
+    </header>
+
+    @if (cargando) {
+    <p class="nota" role="status">Cargando el contenido de Contacto…</p>
+    }
+
+    @if (errorCarga) {
+    <div class="aviso-error" role="alert">
+        <p>{{ errorCarga }}</p>
+
+        <button class="boton boton--secundario" type="button" [disabled]="ocupado" (click)="cargar()">
+            Volver a intentar
+        </button>
+    </div>
+    }
+
+    @if (cargado) {
+    <p class="aviso">
+        Al guardar, los cambios se publicarán directamente en Contacto.
+    </p>
+
+    <div class="editor" [attr.aria-busy]="guardando">
+        <section class="panel" aria-labelledby="titulo-presentacion">
+            <h2 id="titulo-presentacion">La presentación</h2>
+
+            <label for="titulo">Título principal</label>
+            <input id="titulo" type="text" [(ngModel)]="formulario.titulo" [disabled]="ocupado" maxlength="120"
+                placeholder="Cada historia empieza" />
+
+            <label for="titulo-destacado">Parte destacada del título</label>
+            <input id="titulo-destacado" type="text" [(ngModel)]="formulario.tituloDestacado" [disabled]="ocupado"
+                maxlength="160" placeholder="con una conversación." />
+
+            <p class="ayuda">
+                Esta parte aparecerá en dorado y en una línea independiente.
+            </p>
+
+            <label for="introduccion">Introducción</label>
+            <textarea id="introduccion" [(ngModel)]="formulario.introduccion" [disabled]="ocupado" rows="4"
+                maxlength="500" placeholder="Cuéntame qué tienes en mente."></textarea>
+
+            <div class="separador">
+                <h2>La firma</h2>
+
+                <label for="firma">Nombre al pie de la página</label>
+                <input id="firma" type="text" [(ngModel)]="formulario.firma" [disabled]="ocupado" maxlength="120"
+                    placeholder="Eva Gainzarain" />
+
+                <label for="detalle-pie">Detalle bajo la firma</label>
+                <input id="detalle-pie" type="text" [(ngModel)]="formulario.detallePie" [disabled]="ocupado"
+                    maxlength="120" placeholder="FOTOGRAFÍA · GALICIA" />
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-canales">
+            <h2 id="titulo-canales">Tus canales de contacto</h2>
+
+            <div class="canal">
+                <h3>Correo electrónico</h3>
+
+                <label for="email">Dirección de correo</label>
+                <input id="email" type="email" [(ngModel)]="formulario.email" [disabled]="ocupado" maxlength="254"
+                    autocomplete="email" placeholder="evagainza@hotmail.com" />
+
+                <label for="detalle-email">Texto de acompañamiento</label>
+                <input id="detalle-email" type="text" [(ngModel)]="formulario.detalleEmail" [disabled]="ocupado"
+                    maxlength="200" placeholder="Hablemos de tu próximo proyecto" />
+            </div>
+
+            <div class="canal">
+                <h3>Teléfono</h3>
+
+                <label for="telefono">Número de teléfono</label>
+                <input id="telefono" type="tel" [(ngModel)]="formulario.telefono" [disabled]="ocupado" maxlength="30"
+                    autocomplete="tel" placeholder="+34 604 06 61 49" />
+
+                <p class="ayuda">
+                    Incluye el prefijo internacional, por ejemplo +34.
+                </p>
+
+                <label for="detalle-telefono">Texto de acompañamiento</label>
+                <input id="detalle-telefono" type="text" [(ngModel)]="formulario.detalleTelefono" [disabled]="ocupado"
+                    maxlength="200" placeholder="Una conversación para empezar" />
+            </div>
+
+            <div class="canal">
+                <h3>Instagram</h3>
+
+                <label for="instagram">Nombre de usuario</label>
+                <input id="instagram" type="text" [(ngModel)]="formulario.instagram" [disabled]="ocupado" maxlength="30"
+                    autocapitalize="none" spellcheck="false" aria-describedby="ayuda-instagram"
+                    placeholder="gainzaphoto" />
+
+                <p class="ayuda" id="ayuda-instagram">
+                    Escribe solo el usuario, sin &#64; ni dirección web.
+                </p>
+
+                <label for="detalle-instagram">Texto de acompañamiento</label>
+                <input id="detalle-instagram" type="text" [(ngModel)]="formulario.detalleInstagram" [disabled]="ocupado"
+                    maxlength="200" placeholder="Mi fotografía en Instagram" />
+            </div>
+        </section>
+    </div>
+
+    <div class="guardado" [attr.aria-busy]="guardando">
+        <button class="boton" type="button" [disabled]="ocupado || !hayContenidoSinGuardar" (click)="guardar()">
+            {{ guardando ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+
+        @if (hayContenidoSinGuardar) {
+        <p class="nota" role="status">Tienes cambios sin guardar.</p>
+        } @else if (mensajeGuardado) {
+        <p class="exito" role="status">{{ mensajeGuardado }}</p>
+        }
+
+        @if (errorGuardado) {
+        <p class="error" role="alert">{{ errorGuardado }}</p>
+        }
+    </div>
+    }
+</section>

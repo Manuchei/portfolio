@@ -1220,4 +1220,19 @@ export class AdminComponent implements OnInit, OnDestroy {
 
     void this.router.navigateByUrl('/admin/inicio');
   }
+
+  editarSobreMi(): void {
+    if (this.ocupado) {
+      return;
+    }
+
+    void this.router.navigateByUrl('/admin/sobre-mi');
+  }
+  editarContacto(): void {
+    if (this.ocupado) {
+      return;
+    }
+
+    void this.router.navigateByUrl('/admin/contacto');
+  }
 }

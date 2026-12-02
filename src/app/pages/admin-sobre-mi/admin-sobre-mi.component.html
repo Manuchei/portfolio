@@ -1,0 +1,180 @@
+<section class="configuracion" aria-labelledby="titulo-configuracion">
+    <button class="boton-volver" type="button" [disabled]="ocupado" (click)="volver()">
+        <span aria-hidden="true">←</span>
+        Volver al panel
+    </button>
+
+    <header class="cabecera">
+        <p class="etiqueta">TU ESPACIO CREATIVO</p>
+        <h1 id="titulo-configuracion">Página Sobre mí</h1>
+        <p class="descripcion">
+            Cuenta quién eres y presenta tu forma de mirar.
+        </p>
+    </header>
+
+    @if (cargando) {
+    <p class="nota" role="status">Cargando el contenido de Sobre mí…</p>
+    }
+
+    @if (errorCarga) {
+    <div class="aviso-error" role="alert">
+        <p>{{ errorCarga }}</p>
+        <button class="boton boton--secundario" type="button" [disabled]="ocupado" (click)="cargar()">
+            Volver a intentar
+        </button>
+    </div>
+    }
+
+    @if (cargado) {
+    <p class="aviso">
+        Los textos y la fotografía se guardan por separado.
+        Cada cambio guardado se publica directamente en Sobre mí.
+    </p>
+
+    <div class="editor">
+        <section class="panel" aria-labelledby="titulo-textos" [attr.aria-busy]="guardandoTextos">
+
+            <h2 id="titulo-textos">Tu presentación</h2>
+
+            <div class="campos-dobles">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" [(ngModel)]="formulario.nombre" [disabled]="ocupado" maxlength="80"
+                        placeholder="Eva" />
+                </div>
+
+                <div>
+                    <label for="apellidos">Apellidos</label>
+                    <input id="apellidos" type="text" [(ngModel)]="formulario.apellidos" [disabled]="ocupado"
+                        maxlength="120" placeholder="Gainzarain" />
+                </div>
+            </div>
+
+            <label for="detalle">Detalle bajo el nombre</label>
+            <input id="detalle" type="text" [(ngModel)]="formulario.detalle" [disabled]="ocupado" maxlength="120"
+                placeholder="FOTÓGRAFA · GALICIA" />
+
+            <label for="titulo">Título de la biografía</label>
+            <input id="titulo" type="text" [(ngModel)]="formulario.titulo" [disabled]="ocupado" maxlength="120"
+                placeholder="Imágenes con" />
+
+            <label for="titulo-destacado">Parte destacada del título</label>
+            <input id="titulo-destacado" type="text" [(ngModel)]="formulario.tituloDestacado" [disabled]="ocupado"
+                maxlength="160" placeholder="identidad propia." />
+
+            <p class="ayuda">
+                Esta parte aparecerá en dorado y en una línea independiente.
+            </p>
+
+            <label for="introduccion">Introducción</label>
+            <textarea id="introduccion" [(ngModel)]="formulario.introduccion" [disabled]="ocupado" rows="4"
+                maxlength="1000" placeholder="Preséntate en unas pocas líneas."></textarea>
+
+            <label for="descripcion">Biografía</label>
+            <textarea id="descripcion" [(ngModel)]="formulario.descripcion" [disabled]="ocupado" rows="8"
+                maxlength="4000" placeholder="Cuenta cómo trabajas y qué te inspira."></textarea>
+
+            <p class="ayuda">
+                Puedes separar los párrafos con saltos de línea.
+            </p>
+
+            <label for="texto-enlace">Texto del botón de contacto</label>
+            <input id="texto-enlace" type="text" [(ngModel)]="formulario.textoEnlace" [disabled]="ocupado"
+                maxlength="80" placeholder="Hablemos de tu proyecto" />
+
+            <p class="ayuda">El botón seguirá llevando a Contacto.</p>
+
+            <label for="texto-alternativo">Descripción de la fotografía</label>
+            <textarea id="texto-alternativo" [(ngModel)]="formulario.textoAlternativo" [disabled]="ocupado" rows="3"
+                maxlength="300" aria-describedby="ayuda-texto-alternativo"
+                placeholder="Retrato de Eva Gainzarain"></textarea>
+
+            <p class="ayuda" id="ayuda-texto-alternativo">
+                Texto alternativo para quienes usan lectores de pantalla.
+                Se guarda junto con los demás textos.
+            </p>
+
+            <button class="boton" type="button" [disabled]="ocupado || !textosModificados" (click)="guardarTextos()">
+                {{ guardandoTextos ? 'Guardando…' : 'Guardar textos' }}
+            </button>
+
+            @if (textosModificados) {
+            <p class="nota" role="status">Tienes textos sin guardar.</p>
+            } @else if (mensajeTextos) {
+            <p class="exito" role="status">{{ mensajeTextos }}</p>
+            }
+
+            @if (errorTextos) {
+            <p class="error" role="alert">{{ errorTextos }}</p>
+            }
+        </section>
+
+        <section class="panel panel--imagen" aria-labelledby="titulo-imagen" [attr.aria-busy]="subiendoImagen">
+
+            <h2 id="titulo-imagen">Tu fotografía</h2>
+
+            <p class="ayuda">
+                Elige una fotografía que te represente.
+                La vista previa muestra el recorte vertical de escritorio.
+            </p>
+
+            <figure class="vista-previa">
+                @if (imagenMostrada; as imagen) {
+                <img [src]="imagen"
+                    [alt]="formulario.textoAlternativo || 'Vista previa de la fotografía de Sobre mí'" />
+                } @else {
+                <div class="monograma" aria-hidden="true">
+                    <span>{{ monograma }}</span>
+                    <p>{{ formulario.nombre }} {{ formulario.apellidos }}</p>
+                </div>
+                }
+
+                <figcaption>
+                    @if (archivoImagen) {
+                    Nueva fotografía · Pendiente de subir
+                    } @else if (imagenActual) {
+                    Fotografía actual
+                    } @else {
+                    Todavía no hay fotografía. Se muestra el monograma.
+                    }
+                </figcaption>
+            </figure>
+
+            <input #selectorImagen class="input-archivo" type="file" accept="image/jpeg,image/png,image/webp"
+                aria-label="Seleccionar fotografía de Sobre mí" [disabled]="ocupado"
+                (change)="seleccionarImagen($event)" />
+
+            <div class="acciones">
+                <button class="boton boton--secundario" type="button" [disabled]="ocupado"
+                    (click)="selectorImagen.click()">
+                    Seleccionar fotografía
+                </button>
+
+                @if (archivoImagen) {
+                <button class="boton-cancelar" type="button" [disabled]="ocupado" (click)="cancelarSeleccion()">
+                    Cancelar selección
+                </button>
+                }
+            </div>
+
+            <p class="ayuda">JPG, PNG o WebP · Hasta 10 MB</p>
+
+            @if (archivoImagen) {
+            <p class="nombre-archivo">{{ archivoImagen.name }}</p>
+
+            <button class="boton" type="button" [disabled]="ocupado" (click)="subirImagen()">
+                {{ subiendoImagen ? 'Subiendo fotografía…' : 'Guardar fotografía' }}
+            </button>
+            }
+
+            @if (mensajeImagen) {
+            <p class="exito" role="status">{{ mensajeImagen }}</p>
+            }
+
+            @if (errorImagen) {
+            <p class="error" role="alert">{{ errorImagen }}</p>
+            }
+        </section>
+    </div>
+    }
+</section>

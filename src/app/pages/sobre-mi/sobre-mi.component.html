@@ -3,42 +3,51 @@
         <p class="etiqueta">SOBRE MÍ</p>
 
         <h1 id="titulo-sobre-mi">
-            Eva
-            <span>Gainzarain</span>
+            {{ contenido().nombre }}
+            <span>{{ contenido().apellidos }}</span>
         </h1>
 
-        <p class="presentacion__detalle">FOTÓGRAFA · GALICIA</p>
+        <p class="presentacion__detalle">
+            {{ contenido().detalle }}
+        </p>
     </header>
 
     <div class="biografia">
+        @if (imagenUrl(); as imagen) {
+        <figure class="retrato">
+            <img [src]="imagen" [alt]="contenido().textoAlternativo || nombreCompleto()" loading="eager"
+                (error)="mostrarMonograma()" />
+        </figure>
+        } @else {
         <div class="identidad" aria-hidden="true">
-            <span class="identidad__monograma">eg.</span>
-            <span class="identidad__firma">EVA GAINZARAIN</span>
+            <span class="identidad__monograma">{{ monograma() }}</span>
+            <span class="identidad__firma">{{ nombreCompleto() }}</span>
             <span class="identidad__disciplina">FOTOGRAFÍA</span>
         </div>
+        }
 
         <div class="biografia__contenido">
             <p class="etiqueta">MI MIRADA</p>
 
             <h2>
-                Imágenes con
-                <em>identidad propia.</em>
+                {{ contenido().titulo }}
+                <em>{{ contenido().tituloDestacado }}</em>
             </h2>
 
+            @if (contenido().introduccion) {
             <p class="biografia__introduccion">
-                Soy fotógrafa especializada en crear imágenes
-                con identidad propia.
+                {{ contenido().introduccion }}
             </p>
+            }
 
+            @if (contenido().descripcion) {
             <p class="biografia__descripcion">
-                Mi trabajo se caracteriza por una estética cuidada,
-                atención al detalle y una narrativa visual clara.
-                Cada proyecto es una oportunidad para contar
-                una historia única.
+                {{ contenido().descripcion }}
             </p>
+            }
 
             <a class="contacto" routerLink="/contacto">
-                Hablemos de tu proyecto
+                {{ contenido().textoEnlace }}
             </a>
         </div>
     </div>
@@ -47,13 +56,9 @@
         <p class="etiqueta">UN UNIVERSO DE MIRADAS</p>
 
         <ul>
-            <li>Retrato</li>
-            <li>Arquitectura</li>
-            <li>Eventos</li>
-            <li>Viajes</li>
-            <li>Deportiva</li>
-            <li>Producto</li>
-            <li>Artística</li>
+            @for (especialidad of especialidades; track especialidad) {
+            <li>{{ especialidad }}</li>
+            }
         </ul>
     </footer>
 </section>

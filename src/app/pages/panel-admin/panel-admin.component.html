@@ -1,0 +1,61 @@
+<section class="panel-admin" aria-labelledby="titulo-panel">
+    <header class="cabecera">
+        <div>
+            <p class="etiqueta">TU ESPACIO CREATIVO</p>
+
+            <h1 id="titulo-panel">Panel de administración</h1>
+
+            <p class="cabecera__descripcion">
+                Tu fotografía, tus historias y tu forma de presentarte.
+                Gestiona cada parte de tu web desde aquí.
+            </p>
+        </div>
+
+        <button class="boton-salir" type="button" [disabled]="cerrandoSesion()" (click)="cerrarSesion()">
+            {{ cerrandoSesion() ? 'Cerrando sesión…' : 'Cerrar sesión' }}
+        </button>
+    </header>
+
+    @if (errorSesion()) {
+    <p class="error" role="alert">{{ errorSesion() }}</p>
+    }
+
+    <div class="introduccion">
+        <h2>¿Qué quieres actualizar?</h2>
+        <p>Selecciona una sección para empezar.</p>
+    </div>
+
+    <div class="accesos" [attr.aria-busy]="cerrandoSesion()">
+        @for (seccion of secciones; track seccion.ruta) {
+        <button class="acceso" type="button" [disabled]="cerrandoSesion()" [attr.aria-label]="seccion.accion"
+            (click)="abrir(seccion.ruta)">
+
+            <span class="acceso__numero" aria-hidden="true">
+                {{ seccion.numero }}
+            </span>
+
+            <span class="acceso__titulo">
+                {{ seccion.titulo }}
+            </span>
+
+            <span class="acceso__descripcion">
+                {{ seccion.descripcion }}
+            </span>
+
+            <span class="acceso__accion">
+                {{ seccion.accion }}
+                <span aria-hidden="true">→</span>
+            </span>
+        </button>
+        }
+    </div>
+
+    <footer class="pie">
+        <p>Un espacio para mantener tu portfolio siempre a tu manera.</p>
+
+        <a routerLink="/" class="enlace-web">
+            Ver mi web
+            <span aria-hidden="true">↗</span>
+        </a>
+    </footer>
+</section>

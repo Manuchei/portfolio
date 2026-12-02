@@ -3,38 +3,90 @@
         <p class="etiqueta">CONTACTO</p>
 
         <h1 id="titulo-contacto">
-            Cada historia empieza
-            <em>con una conversación.</em>
+            {{ contenido().titulo }}
+            <em>{{ contenido().tituloDestacado }}</em>
         </h1>
 
+        @if (contenido().introduccion) {
         <p class="contacto__introduccion">
-            Cuéntame qué tienes en mente.
+            {{ contenido().introduccion }}
         </p>
+        }
     </header>
 
     <div class="contacto__datos">
-        <a class="canal" [href]="'mailto:' + email">
-            <span class="canal__etiqueta">ESCRÍBEME</span>
-            <span class="canal__valor">{{ email }}</span>
-            <span class="canal__detalle">Hablemos de tu próximo proyecto</span>
+        <a class="canal" [href]="enlaceEmail()" [attr.aria-label]="'Enviar un correo a ' + contenido().email">
+
+            <span class="canal__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="m3 7 9 6 9-6"></path>
+                </svg>
+            </span>
+
+            <span class="canal__etiqueta">CORREO</span>
+            <span class="canal__valor">{{ contenido().email }}</span>
+
+            @if (contenido().detalleEmail) {
+            <span class="canal__detalle">{{ contenido().detalleEmail }}</span>
+            }
         </a>
 
-        <a class="canal" href="tel:+34604066149">
-            <span class="canal__etiqueta">LLÁMAME</span>
-            <span class="canal__valor">+34 604 06 61 49</span>
-            <span class="canal__detalle">Una conversación para empezar</span>
+        <a class="canal" [href]="enlaceTelefono()" [attr.aria-label]="'Llamar al ' + contenido().telefono">
+
+            <span class="canal__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                        19.79 19.79 0 0 1-8.63-3.07
+                        19.5 19.5 0 0 1-6-6
+                        19.79 19.79 0 0 1-3.07-8.67
+                        A2 2 0 0 1 4.11 2h3
+                        a2 2 0 0 1 2 1.72
+                        c.12.96.36 1.9.7 2.8
+                        a2 2 0 0 1-.45 2.11L8.09 9.91
+                        a16 16 0 0 0 6 6l1.28-1.27
+                        a2 2 0 0 1 2.11-.45
+                        c.9.34 1.84.58 2.8.7
+                        A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+            </span>
+
+            <span class="canal__etiqueta">TELÉFONO</span>
+            <span class="canal__valor">{{ contenido().telefono }}</span>
+
+            @if (contenido().detalleTelefono) {
+            <span class="canal__detalle">{{ contenido().detalleTelefono }}</span>
+            }
         </a>
 
-        <a class="canal" href="https://www.instagram.com/gainzaphoto/" target="_blank" rel="noopener noreferrer"
-            aria-label="Instagram de Eva Gainzarain, abre en otra pestaña">
-            <span class="canal__etiqueta">SÍGUEME</span>
-            <span class="canal__valor">{{ instagram }}</span>
-            <span class="canal__detalle">Mi fotografía en Instagram</span>
+        <a class="canal" [href]="enlaceInstagram()" target="_blank" rel="noopener noreferrer"
+            [attr.aria-label]="'Visitar Instagram de ' + contenido().firma + ', abre en otra pestaña'">
+
+            <span class="canal__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"></circle>
+                </svg>
+            </span>
+
+            <span class="canal__etiqueta">INSTAGRAM</span>
+            <span class="canal__valor">{{ contenido().instagram }}</span>
+
+            @if (contenido().detalleInstagram) {
+            <span class="canal__detalle">{{ contenido().detalleInstagram }}</span>
+            }
         </a>
     </div>
 
     <footer class="contacto__pie">
-        <span class="contacto__firma">Eva Gainzarain</span>
-        <p>FOTOGRAFÍA · GALICIA</p>
+        <span class="contacto__firma">{{ contenido().firma }}</span>
+
+        @if (contenido().detallePie) {
+        <p>{{ contenido().detallePie }}</p>
+        }
     </footer>
 </section>

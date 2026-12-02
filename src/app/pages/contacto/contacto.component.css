@@ -2,6 +2,13 @@
   display: block;
 }
 
+.contacto,
+.contacto *,
+.contacto *::before,
+.contacto *::after {
+  box-sizing: border-box;
+}
+
 .contacto {
   max-width: 1440px;
   margin: 0 auto;
@@ -22,6 +29,7 @@
 
 h1 {
   margin: 2rem 0;
+  overflow-wrap: anywhere;
   color: #f2efe8;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.75rem, 6vw, 5.5rem);
@@ -39,63 +47,105 @@ h1 em {
 
 .contacto__introduccion {
   margin: 0;
+  overflow-wrap: anywhere;
   color: #aaa;
   font-size: 1.125rem;
   line-height: 1.8;
+  white-space: pre-line;
 }
+
+/* Canales */
 
 .contacto__datos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem;
+  gap: 1.5rem;
   margin-top: 4rem;
 }
 
 .canal {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 2rem 0;
-  border-top: 1px solid #444;
-  color: inherit;
+  align-items: center;
+  min-width: 0;
+  padding: 2.5rem 1.25rem;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #101010;
+  color: #f2f2f2;
+  text-align: center;
   text-decoration: none;
-  transition: border-color 180ms;
+  transition:
+    border-color 180ms,
+    background-color 180ms,
+    transform 180ms;
+}
+
+.canal__icono {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid #655b42;
+  border-radius: 50%;
+  background: #191710;
+  color: #d6c493;
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+
+.canal__icono svg {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .canal__etiqueta {
   color: #d6c493;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
   letter-spacing: 0.2em;
 }
 
 .canal__valor {
-  margin-top: 1.5rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
-  line-height: 1.4;
+  display: block;
+  max-width: 100%;
+  margin-top: 0.875rem;
   overflow-wrap: anywhere;
-  transition: color 180ms;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  line-height: 1.5;
 }
 
 .canal__detalle {
+  max-width: 100%;
   margin-top: 0.75rem;
+  overflow-wrap: anywhere;
   color: #999;
   font-size: 0.875rem;
   line-height: 1.7;
+  white-space: pre-line;
 }
 
 .canal:hover {
-  border-top-color: #d6c493;
+  transform: translateY(-4px);
+  border-color: #655b42;
+  background: #151410;
 }
 
-.canal:hover .canal__valor {
-  color: #d6c493;
+.canal:hover .canal__icono {
+  background: #d6c493;
+  color: #080808;
 }
 
 .canal:focus-visible {
   outline: 2px solid #d6c493;
   outline-offset: 6px;
 }
+
+/* Pie */
 
 .contacto__pie {
   display: flex;
@@ -109,6 +159,8 @@ h1 em {
 }
 
 .contacto__firma {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: #d6c493;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.75rem;
@@ -116,21 +168,26 @@ h1 em {
 }
 
 .contacto__pie p {
+  max-width: 100%;
   margin: 0;
+  overflow-wrap: anywhere;
   color: #999;
   font-size: 0.875rem;
+  line-height: 1.7;
   letter-spacing: 0.15em;
 }
+
+/* Tablet y móvil */
 
 @media (max-width: 850px) {
   .contacto__datos {
     grid-template-columns: 1fr;
-    gap: 0.5rem;
+    gap: 1rem;
     margin-top: 3rem;
   }
 
-  .canal__valor {
-    font-size: 1.75rem;
+  .canal {
+    padding: 2rem 1.25rem;
   }
 }
 
@@ -146,7 +203,11 @@ h1 em {
 
 @media (prefers-reduced-motion: reduce) {
   .canal,
-  .canal__valor {
+  .canal__icono {
     transition: none;
+  }
+
+  .canal:hover {
+    transform: none;
   }
 }

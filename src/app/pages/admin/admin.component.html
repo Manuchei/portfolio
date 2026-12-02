@@ -5,7 +5,7 @@
 
             <h1 id="titulo-admin">
                 @if (vista === 'lista') {
-                Mis reportajes
+                Reportajes
                 } @else {
                 {{ reportajeId === null ? 'Nuevo reportaje' : titulo }}
                 }
@@ -39,9 +39,6 @@
             <button class="boton" type="button" [disabled]="ocupado" (click)="nuevoReportaje()">
                 <span aria-hidden="true">+</span>
                 Nuevo reportaje
-            </button>
-            <button class="boton boton--secundario" type="button" [disabled]="ocupado" (click)="editarInicio()">
-                Editar página de Inicio
             </button>
         </div>
 
@@ -119,6 +116,7 @@
                 <li class="estado-vacio">
                     <h3>Tu próxima historia empieza aquí</h3>
                     <p>Crea un reportaje para empezar a preparar tu próxima galería.</p>
+
                     <button class="boton boton--secundario" type="button" [disabled]="ocupado"
                         (click)="nuevoReportaje()">
                         Crear mi primer borrador
@@ -193,7 +191,7 @@
     <div class="editor__barra">
         <button class="boton-volver" type="button" [disabled]="ocupado" (click)="volverALista()">
             <span aria-hidden="true">←</span>
-            Mis reportajes
+            Volver a reportajes
         </button>
 
         <span class="editor__estado" aria-live="polite">
